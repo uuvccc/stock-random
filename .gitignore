@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 .screenshots/
 logs/
+paper_account.state
+paper_account.state.tmp
+api_usage.state
+api_usage.state.tmp

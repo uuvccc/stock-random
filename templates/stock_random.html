@@ -55,6 +55,20 @@
             font-size: 11px;
             color: #bbb;
         }
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+        }
+        .back-link {
+            font-size: 12px;
+            color: #1677ff;
+            text-decoration: none;
+            padding: 3px 8px;
+            border-radius: 10px;
+            background: rgba(22, 119, 255, 0.08);
+        }
 
         /* 右下角悬浮刷新按钮：拇指易触达 */
         .fab {
@@ -263,6 +277,89 @@
         .advice-pill.hold  { background: rgba(120, 120, 120, 0.12); color: #888; }
         .advice-pill.na    { background: #f0f0f0; color: #bbb; }
 
+        /* ---------- 模拟账户 ---------- */
+        .paper-card { padding: 14px 16px; }
+        .paper-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .paper-title { font-size: 15px; font-weight: 700; color: #1a1a1a; }
+        .paper-sub { font-size: 11px; color: #999; text-align: right; }
+        .paper-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .paper-cell {
+            background: #fafafa;
+            border-radius: 10px;
+            padding: 8px 10px;
+        }
+        .paper-cell .k { font-size: 11px; color: #999; }
+        .paper-cell .v {
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 2px;
+            font-variant-numeric: tabular-nums;
+        }
+        .paper-section { margin-top: 12px; }
+        .paper-section-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #999;
+            margin-bottom: 4px;
+        }
+        .paper-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 6px 0;
+            font-size: 12px;
+            border-bottom: 1px dashed #f2f2f2;
+        }
+        .paper-row:last-child { border-bottom: none; }
+        .paper-row .name {
+            flex: 1;
+            min-width: 0;
+            color: #333;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .paper-row .name small { color: #aaa; margin-left: 4px; font-size: 11px; }
+        .paper-row .qty {
+            color: #999;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            font-size: 11px;
+        }
+        .paper-row .pnl {
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .trade-pill {
+            display: inline-block;
+            min-width: 38px;
+            text-align: center;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 8px;
+            margin-right: 6px;
+            flex-shrink: 0;
+        }
+        .trade-pill.buy  { background: rgba(230, 57, 70, 0.10); color: #e63946; }
+        .trade-pill.sell { background: rgba(43, 164, 113, 0.12); color: #2ba471; }
+        .trade-pill.hold { background: rgba(120, 120, 120, 0.12); color: #888; }
+        .paper-note { font-size: 11px; color: #bbb; margin-top: 8px; line-height: 1.5; }
+
         /* header 里的收藏计数 */
         .fav-count {
             display: inline-flex;
@@ -307,6 +404,13 @@
             color: #bbb;
             margin-top: 20px;
         }
+        .usage {
+            text-align: center;
+            font-size: 11px;
+            color: #b0b0b0;
+            margin-top: 18px;
+            font-variant-numeric: tabular-nums;
+        }
 
         /* ---------- 窄屏（≤380px，如 iPhone SE） ---------- */
         @media (max-width: 380px) {
@@ -345,10 +449,22 @@
             .empty { color: #666; }
             .na, .na-hint { color: #555; }
             .footer { color: #555; }
+            .usage { color: #666; }
             .advice-pill.buy   { background: rgba(255, 92, 106, 0.15); color: #ff5c6a; }
             .advice-pill.sell  { background: rgba(61, 220, 151, 0.15); color: #3ddc97; }
             .advice-pill.hold  { background: rgba(200, 200, 200, 0.10); color: #aaa; }
             .advice-pill.na    { background: #2a2e34; color: #666; }
+            .paper-title { color: #f0f0f0; }
+            .paper-sub, .paper-section-title { color: #777; }
+            .paper-cell { background: #23272d; }
+            .paper-cell .k { color: #777; }
+            .paper-row { border-bottom-color: #2a2e34; }
+            .paper-row .name { color: #ddd; }
+            .paper-row .name small, .paper-row .qty { color: #777; }
+            .trade-pill.buy  { background: rgba(255, 92, 106, 0.15); color: #ff5c6a; }
+            .trade-pill.sell { background: rgba(61, 220, 151, 0.15); color: #3ddc97; }
+            .trade-pill.hold { background: rgba(200, 200, 200, 0.10); color: #aaa; }
+            .paper-note { color: #555; }
             .fav-btn { color: #555; }
             .fav-btn.active { color: #f5a623; }
             .fav-count { background: rgba(255, 255, 255, 0.05); color: #999; }
@@ -370,12 +486,19 @@
                 <div class="title">随机 A 股行情<span class="fav-count" id="favCount">★ 0/5</span></div>
                 <div class="subtitle" id="subtitle">加载中…</div>
             </div>
-            <span class="hint">点击右下角换一批</span>
+            <div class="header-right">
+                <a href="/" class="back-link">← 返回</a>
+                <span class="hint">点击右下角换一批</span>
+            </div>
         </div>
+
+        <div id="paper"></div>
 
         <div id="list"></div>
 
-        <div class="footer">数据来源：东方财富 · 评分＝换手率 70%＋成交量 30% · 仅供学习参考</div>
+        <div class="usage" id="usage"></div>
+
+        <div class="footer">数据来源：AShareHub · 东方财富兜底 · 评分＝换手率 70%＋成交量 30% · 仅供学习参考</div>
     </div>
 
     <button class="fab" id="btn" aria-label="换一批">↻</button>
@@ -385,7 +508,9 @@
     <script>
         const btn     = document.getElementById('btn');
         const listEl  = document.getElementById('list');
+        const paperEl = document.getElementById('paper');
         const subEl   = document.getElementById('subtitle');
+        const usageEl = document.getElementById('usage');
         const favCountEl = document.getElementById('favCount');
         const toastEl = document.getElementById('toast');
 
@@ -408,6 +533,17 @@
             localStorage.setItem(FAV_KEY, JSON.stringify(codes.slice(0, FAV_MAX)));
         }
         function FavHas(code) { return Fav().includes(code); }
+
+        // 把收藏同步到后台，供定时结算时优先抽取
+        async function syncFavoritesToServer() {
+            try {
+                await fetch('api/favorites', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ favorites: Fav() }),
+                });
+            } catch (e) { /* 同步失败不影响页面 */ }
+        }
         function FavToggle(code) {
             const codes = Fav();
             const idx = codes.indexOf(code);
@@ -428,6 +564,51 @@
             const n = Fav().length;
             favCountEl.textContent = `★ ${n}/${FAV_MAX}`;
             favCountEl.classList.toggle('full', n >= FAV_MAX);
+        }
+
+        // 同步刷新列表里每张卡片的收藏星标
+        function refreshFavStars() {
+            updateFavCount();
+            listEl.querySelectorAll('.fav-btn').forEach(btn => {
+                const active = FavHas(btn.dataset.code);
+                btn.classList.toggle('active', active);
+                btn.textContent = active ? '★' : '☆';
+            });
+        }
+
+        // 模拟账户与收藏联动：持有时收藏，清仓时取消收藏
+        function syncFavWithPaper(p) {
+            if (!p || !p.ok) return;
+            const codes = Fav();
+            const held = new Set((p.positions || []).map(x => x['代码']).filter(Boolean));
+            const before = codes.join(',');
+
+            // 清仓（卖出）的股票取消收藏
+            for (const t of (p.trades || [])) {
+                if (t['动作'] === '卖出') {
+                    const idx = codes.indexOf(t['代码']);
+                    if (idx >= 0) codes.splice(idx, 1);
+                }
+            }
+
+            // 持仓中的股票保持收藏（含当日新买入）
+            for (const code of held) {
+                if (codes.includes(code)) continue;
+                if (codes.length < FAV_MAX) {
+                    codes.push(code);
+                } else {
+                    // 收藏已满时，让持仓优先，挤掉一个未持有的
+                    const idx = codes.findIndex(c => !held.has(c));
+                    if (idx >= 0) {
+                        codes.splice(idx, 1);
+                        codes.push(code);
+                    }
+                }
+            }
+
+            if (codes.join(',') !== before) FavSave(codes);
+            refreshFavStars();
+            syncFavoritesToServer();
         }
 
         // ---------- Toast ----------
@@ -517,6 +698,137 @@
             listEl.innerHTML = `<div class="empty">${msg}</div>`;
         }
 
+        // ---------- 模拟账户 ----------
+        function fmtMoney(v, withSign = false) {
+            if (v === null || v === undefined || isNaN(v)) return '—';
+            const n = Number(v);
+            const sign = n < 0 ? '-' : (withSign && n > 0 ? '+' : '');
+            return sign + '¥' + Math.abs(n).toLocaleString('zh-CN', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+            });
+        }
+        function fmtPctSigned(v) {
+            if (v === null || v === undefined || isNaN(v)) return '—';
+            const n = Number(v);
+            return (n > 0 ? '+' : '') + n.toFixed(2) + '%';
+        }
+
+        function renderPaper(p) {
+            if (!p || !p.ok) { paperEl.innerHTML = ''; return; }
+
+            const profit = Number(p.profit || 0);
+            const profitCls = profit > 0 ? 'up' : profit < 0 ? 'down' : 'flat';
+            const positions = Array.isArray(p.positions) ? p.positions : [];
+            const trades = Array.isArray(p.trades) ? p.trades : [];
+
+            const posHtml = positions.map(pos => {
+                const pnl = Number(pos['盈亏'] || 0);
+                const cls = pnl > 0 ? 'up' : pnl < 0 ? 'down' : 'flat';
+                return `
+                    <div class="paper-row">
+                        <span class="name">${pos['名称'] || ''}<small>${pos['代码'] || ''}</small></span>
+                        <span class="qty">${pos['股数']}股 · 成本${fmtNum(pos['成本价'])}</span>
+                        <span class="pnl ${cls}">${fmtMoney(pnl, true)}</span>
+                    </div>`;
+            }).join('');
+
+            const tradeHtml = trades.map(t => {
+                const action = t['动作'] === '买入' ? 'buy' : t['动作'] === '卖出' ? 'sell' : 'hold';
+                const detail = t['动作'] === '持有'
+                    ? (t['原因'] || '继续持有')
+                    : `${fmtNum(t['价格'])} × ${t['股数']}股`;
+                return `
+                    <div class="paper-row">
+                        <span class="name">
+                            <span class="trade-pill ${action}">${t['动作']}</span>${t['名称'] || ''}<small>${t['代码'] || ''}</small>
+                        </span>
+                        <span class="qty">${detail}</span>
+                    </div>`;
+            }).join('');
+
+            let status;
+            if (!p.is_trading_day) {
+                status = '今日非交易日（周末），账户不调整';
+            } else if (p.ran_today) {
+                status = `已按 ${p.date} 交易日完成一次随机调仓`;
+            } else if (p.no_quotes) {
+                status = '行情暂不可用，今日尚未结算，稍后自动重试';
+            } else if (p.schedule_time) {
+                if (p.session_state === 'pre') {
+                    status = `今日随机交易时间 ${p.schedule_time}，开盘后自动买卖`;
+                } else if (p.session_state === 'break') {
+                    status = `午间休市，今日随机交易时间 ${p.schedule_time}`;
+                } else if (p.session_state === 'closed') {
+                    status = `今日交易时段已过，今日不交易（随机时间 ${p.schedule_time}）`;
+                } else {
+                    status = `今日随机交易时间 ${p.schedule_time}，到点自动买卖`;
+                }
+            } else if (p.session_state === 'closed') {
+                status = '今日交易时段已过，今日不交易';
+            } else {
+                status = '等待今日交易安排';
+            }
+
+            paperEl.innerHTML = `
+                <div class="card paper-card">
+                    <div class="paper-head">
+                        <div class="paper-title">模拟账户</div>
+                        <div class="paper-sub">初始 ¥10,000 · 每交易日随机时间结算</div>
+                    </div>
+                    <div class="paper-grid">
+                        <div class="paper-cell">
+                            <div class="k">总资产</div>
+                            <div class="v">${fmtMoney(p.total_value)}</div>
+                        </div>
+                        <div class="paper-cell">
+                            <div class="k">累计收益</div>
+                            <div class="v ${profitCls}">${fmtMoney(profit, true)} <span style="font-size:11px">${fmtPctSigned(p.profit_pct)}</span></div>
+                        </div>
+                        <div class="paper-cell">
+                            <div class="k">可用现金</div>
+                            <div class="v">${fmtMoney(p.cash)}</div>
+                        </div>
+                        <div class="paper-cell">
+                            <div class="k">持仓市值</div>
+                            <div class="v">${fmtMoney(p.holdings_value)}</div>
+                        </div>
+                    </div>
+                    <div class="paper-section">
+                        <div class="paper-section-title"><span>持仓</span><span>${positions.length}/5</span></div>
+                        ${posHtml || '<div class="paper-note">暂无持仓</div>'}
+                    </div>
+                    <div class="paper-section">
+                        <div class="paper-section-title"><span>今日操作</span></div>
+                        ${tradeHtml || '<div class="paper-note">今日暂无操作</div>'}
+                    </div>
+                    <div class="paper-note">${status} · 持仓自动收藏，清仓自动取消收藏</div>
+                </div>`;
+        }
+
+        function updateUsage(u) {
+            if (!u) return;
+            usageEl.textContent =
+                `今日接口请求：AShareHub ${u.asharehub || 0} 次 · 东方财富 ${u.akshare || 0} 次` +
+                (u.date ? `（${u.date}）` : '');
+        }
+
+        async function stepPaper(codes) {
+            try {
+                const res = await fetch('api/paper-trade/step', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ codes: codes || [] }),
+                });
+                const data = await res.json();
+                renderPaper(data);
+                syncFavWithPaper(data);
+                updateUsage(data.usage);
+            } catch (e) {
+                // 模拟账户失败不影响上方行情展示
+            }
+        }
+
         function render(list) {
             if (!list.length) {
                 renderEmpty('没有数据');
@@ -570,9 +882,11 @@
             renderLoading('正在获取行情…');
             try {
                 const favCodes = Fav().join(',');
+                syncFavoritesToServer();
+                // 相对路径：独立运行时为 /api/random-five，嵌入主站时为 /stock/api/random-five
                 const url = favCodes
-                    ? `/api/random-five?favorites=${encodeURIComponent(favCodes)}`
-                    : '/api/random-five';
+                    ? `api/random-five?favorites=${encodeURIComponent(favCodes)}`
+                    : 'api/random-five';
                 const res = await fetch(url);
                 const data = await res.json();
                 if (!data.ok) {
@@ -582,6 +896,8 @@
                 }
                 render(data.stocks || []);
                 subEl.textContent = `命中 ${data.fetched}/${data.requested}`;
+                updateUsage(data.usage);
+                await stepPaper((data.stocks || []).map(s => s['代码']).filter(Boolean));
             } catch (e) {
                 renderEmpty('网络异常，请检查后端是否启动');
                 subEl.textContent = '请求失败';
@@ -610,6 +926,7 @@
             btn.classList.toggle('active', r.action === 'added');
             btn.textContent = r.action === 'added' ? '★' : '☆';
             showToast(r.action === 'added' ? '已收藏' : '已取消收藏');
+            syncFavoritesToServer();
         });
 
         // 页面打开：先更新收藏计数，再加载行情
